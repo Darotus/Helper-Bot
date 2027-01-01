@@ -9,7 +9,7 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix=".", intents=intents)
+bot = commands.Bot(command_prefix=".", intents=intents, help_command=None)
 
 @bot.event
 async def setup_hook():
@@ -31,4 +31,5 @@ async def on_ready():
         print(f"  - {guild.name} (ID: {guild.id}), участников: {guild.member_count}")
     print("=" * 40)
 
-bot.run(TOKEN)
+if __name__ == "__main__":
+    bot.run(TOKEN)
